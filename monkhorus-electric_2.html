@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Монхорус Электрик — Унтраалга & Залгуур</title>
+<link rel="icon" href="https://www.monhorus.mn/wp-content/themes/monhorus-theme-v2/assets/images/inter%20mongol%20tsagaan.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --primary:#1B3A5C;
+  --primary-dark:#0D1F33;
+  --primary-deeper:#091525;
+  --accent:#00A3E0;
+  --accent2:#00D4AA;
+  --gold:#E8B84B;
+  --white:#FFFFFF;
+  --gray100:#F4F6F8;
+  --gray200:#E2E6EA;
+  --gray400:#8A95A3;
+  --gray600:#4A5568;
+  --display:'Outfit',sans-serif;
+  --body:'DM Sans',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--primary-deeper);color:var(--white);font-family:var(--body);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+::selection{background:var(--accent);color:#fff}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--primary-deeper)}
+::-webkit-scrollbar-thumb{background:rgba(0,163,224,.4);border-radius:3px}
+img{max-width:100%;display:block}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes glow{0%,100%{opacity:.3}50%{opacity:.7}}
+@keyframes drift{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-15px) rotate(2deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,163,224,.3)}50%{box-shadow:0 0 20px 4px rgba(0,163,224,.15)}}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:all .5s;padding:0 clamp(16px,4vw,48px)}
+.nav.scrolled{background:rgba(9,21,37,.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,163,224,.1)}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:80px;transition:height .4s}
+.nav.scrolled .nav-inner{height:64px}
+.nav-logo{display:flex;align-items:center;gap:14px}
+.nav-logo img{height:40px;transition:height .3s}
+.nav.scrolled .nav-logo img{height:32px}
+.nav-logo-text{display:flex;flex-direction:column}
+.nav-logo-name{font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:-.3px}
+.nav-logo-sub{font-family:var(--mono);font-size:8px;font-weight:600;color:var(--accent);letter-spacing:3px;margin-top:2px}
+.nav-links{display:flex;gap:4px}
+.nav-link{font-size:13px;font-weight:500;color:rgba(255,255,255,.55);padding:8px 16px;border-radius:8px;transition:all .25s}
+.nav-link:hover{color:#fff;background:rgba(0,163,224,.08)}
+.nav-cta{font-size:12px;font-weight:600;color:#fff;background:var(--accent);padding:10px 24px;border-radius:8px;transition:all .3s}
+.nav-cta:hover{background:#00B8F0;transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:100px clamp(16px,4vw,48px) 60px}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg-grad1{position:absolute;top:-30%;right:-20%;width:900px;height:900px;background:radial-gradient(circle,rgba(0,163,224,.1) 0%,transparent 60%);animation:glow 7s ease-in-out infinite}
+.hero-bg-grad2{position:absolute;bottom:-40%;left:-15%;width:700px;height:700px;background:radial-gradient(circle,rgba(0,212,170,.06) 0%,transparent 60%);animation:glow 9s ease-in-out 3s infinite}
+.hero-bg-grid{position:absolute;inset:0;opacity:.03;background-image:linear-gradient(rgba(0,163,224,.8) 1px,transparent 1px),linear-gradient(90deg,rgba(0,163,224,.8) 1px,transparent 1px);background-size:80px 80px}
+.hero-content{max-width:1400px;margin:0 auto;width:100%;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,163,224,.3);border-radius:100px;padding:6px 18px 6px 8px;margin-bottom:28px;animation:fadeUp .8s ease both}
+.hero-badge-dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px rgba(0,212,170,.5);animation:glow 2s ease-in-out infinite}
+.hero-badge-text{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.5);letter-spacing:1.5px;font-weight:500}
+.hero h1{font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:800;line-height:1.08;letter-spacing:-2px;margin-bottom:24px;animation:fadeUp .8s ease .15s both}
+.hero h1 .hl{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-desc{font-size:16px;line-height:1.75;color:rgba(255,255,255,.5);max-width:460px;margin-bottom:36px;animation:fadeUp .8s ease .3s both}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .8s ease .45s both}
+.hero-btn{font-size:14px;font-weight:600;padding:14px 32px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;transition:all .3s}
+.hero-btn-primary{background:var(--accent);color:#fff}
+.hero-btn-primary:hover{background:#00B8F0;transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,163,224,.25)}
+.hero-btn-secondary{color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.12)}
+.hero-btn-secondary:hover{border-color:rgba(0,163,224,.4);color:#fff}
+.hero-images{display:grid;grid-template-columns:1fr 1fr;gap:16px;animation:fadeIn 1s ease .6s both}
+.hero-img-card{border-radius:16px;overflow:hidden;border:1px solid rgba(0,163,224,.1);background:rgba(255,255,255,.03);transition:all .4s;position:relative}
+.hero-img-card:hover{border-color:rgba(0,163,224,.3);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.hero-img-card img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s}
+.hero-img-card:hover img{transform:scale(1.05)}
+.hero-img-card:nth-child(2){margin-top:32px}
+.hero-img-card:nth-child(3){margin-top:-32px}
+.hero-img-label{position:absolute;bottom:0;left:0;right:0;padding:12px 16px;background:linear-gradient(transparent,rgba(9,21,37,.9));font-family:var(--mono);font-size:9px;letter-spacing:1px;color:rgba(255,255,255,.6)}
+
+/* MARQUEE */
+.marquee-wrap{border-top:1px solid rgba(0,163,224,.08);border-bottom:1px solid rgba(0,163,224,.08);overflow:hidden;padding:16px 0;background:rgba(0,163,224,.02)}
+.marquee-track{display:flex;animation:marquee 35s linear infinite;white-space:nowrap}
+.marquee-group{display:flex;gap:48px;padding-right:48px}
+.marquee-item{font-family:var(--mono);font-size:11px;font-weight:500;color:rgba(255,255,255,.2);letter-spacing:1px;display:flex;align-items:center;gap:12px}
+.marquee-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.5}
+
+/* STATS */
+.stats{padding:80px clamp(16px,4vw,48px)}
+.stats-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(0,163,224,.06);border-radius:20px;overflow:hidden}
+.stat-card{background:var(--primary-deeper);padding:48px 28px;text-align:center}
+.stat-num{font-family:var(--display);font-size:42px;font-weight:800;letter-spacing:-2px}
+.stat-num .n{color:var(--accent)}
+.stat-label{font-size:13px;color:rgba(255,255,255,.5);margin-top:8px;font-weight:500}
+.stat-sub{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.2);margin-top:4px;letter-spacing:.5px}
+
+/* PRODUCTS */
+.products{padding:100px clamp(16px,4vw,48px);background:linear-gradient(180deg,var(--primary-deeper),var(--primary-dark))}
+.products-inner{max-width:1400px;margin:0 auto}
+.section-label{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--accent);letter-spacing:4px;margin-bottom:16px}
+.products h2{font-family:var(--display);font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-1px;margin-bottom:48px}
+.series-tabs{display:flex;gap:12px;margin-bottom:48px;flex-wrap:wrap}
+.series-tab{cursor:pointer;padding:20px 24px;border-radius:14px;border:1px solid rgba(255,255,255,.06);transition:all .4s;min-width:180px;flex:1;background:rgba(255,255,255,.02)}
+.series-tab.active{border-color:rgba(0,163,224,.3);background:linear-gradient(135deg,rgba(0,163,224,.08),rgba(0,163,224,.02))}
+.series-tab.active .stab-line{display:block}
+.stab-line{display:none;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin-bottom:12px;border-radius:1px}
+.stab-name{font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:-1px;transition:color .3s;color:rgba(255,255,255,.2)}
+.series-tab.active .stab-name{color:var(--accent)}
+.stab-tag{font-family:var(--mono);font-size:9px;letter-spacing:1.2px;color:rgba(255,255,255,.15);text-transform:uppercase;margin-top:4px;transition:color .3s}
+.series-tab.active .stab-tag{color:rgba(255,255,255,.4)}
+.stab-count{font-size:11px;color:rgba(255,255,255,.1);margin-top:8px;transition:color .3s}
+.series-tab.active .stab-count{color:rgba(255,255,255,.3)}
+.products-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:16px}
+.products-header h3{font-family:var(--display);font-size:22px;font-weight:700;color:var(--accent)}
+.products-header p{font-size:12px;color:rgba(255,255,255,.3);margin-top:4px}
+.search-box{position:relative}
+.search-box input{font-family:var(--body);font-size:13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 16px 10px 38px;color:#fff;outline:none;width:240px;transition:all .3s}
+.search-box input:focus{border-color:rgba(0,163,224,.4)}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.3}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.product-card{border-radius:14px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02);padding:20px;transition:all .4s;cursor:default;display:flex;gap:16px;align-items:center}
+.product-card:hover{border-color:rgba(0,163,224,.2);background:rgba(0,163,224,.04);transform:translateY(-2px)}
+.product-card:hover .pc-line{opacity:1}
+.pc-line{position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--accent);border-radius:2px;opacity:0;transition:opacity .3s}
+.pc-code{font-family:var(--mono);font-size:11px;font-weight:500;color:rgba(255,255,255,.3);letter-spacing:.5px;transition:color .3s;margin-bottom:4px}
+.product-card:hover .pc-code{color:var(--accent)}
+.pc-name{font-size:14px;font-weight:500;color:rgba(255,255,255,.8);line-height:1.4}
+.product-card:hover .pc-name{color:#fff}
+.pc-en{font-size:11px;color:rgba(255,255,255,.25);margin-top:2px}
+.pc-badge{font-family:var(--mono);font-size:8px;font-weight:600;letter-spacing:1.5px;color:var(--accent);background:rgba(0,163,224,.1);padding:3px 8px;border-radius:4px;margin-top:8px;display:inline-block}
+.empty-state{padding:48px;text-align:center;color:rgba(255,255,255,.2);font-size:14px;grid-column:1/-1}
+
+/* PRODUCT GALLERY */
+.gallery{padding:80px clamp(16px,4vw,48px);background:var(--primary-dark)}
+.gallery-inner{max-width:1400px;margin:0 auto}
+.gallery h2{font-family:var(--display);font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-1px;margin-bottom:48px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gallery-item{border-radius:16px;overflow:hidden;border:1px solid rgba(0,163,224,.08);background:rgba(255,255,255,.02);transition:all .4s;position:relative}
+.gallery-item:hover{border-color:rgba(0,163,224,.25);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.gallery-item img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .5s}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-label{position:absolute;bottom:0;left:0;right:0;padding:14px 16px;background:linear-gradient(transparent,rgba(9,21,37,.95))}
+.gallery-label-name{font-size:12px;font-weight:600;margin-bottom:2px}
+.gallery-label-code{font-family:var(--mono);font-size:9px;color:var(--accent);letter-spacing:1px}
+
+/* ABOUT */
+.about{padding:120px clamp(16px,4vw,48px);background:var(--primary-deeper);position:relative}
+.about-pattern{position:absolute;inset:0;opacity:.02;pointer-events:none;background-image:linear-gradient(rgba(0,163,224,1) 1px,transparent 1px),linear-gradient(90deg,rgba(0,163,224,1) 1px,transparent 1px);background-size:60px 60px}
+.about-inner{max-width:1400px;margin:0 auto;position:relative}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about h2{font-family:var(--display);font-size:36px;font-weight:700;letter-spacing:-1px;margin-bottom:24px;line-height:1.2}
+.about h2 .hl{color:var(--accent)}
+.about-desc{font-size:15px;line-height:1.8;color:rgba(255,255,255,.45);margin-bottom:32px}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-feat{padding:20px;background:rgba(0,163,224,.03);border-radius:12px;border:1px solid rgba(0,163,224,.06)}
+.about-feat-icon{color:var(--accent);font-size:16px}
+.about-feat-title{font-size:13px;font-weight:600;margin-top:8px}
+.about-feat-desc{font-size:11px;color:rgba(255,255,255,.3);margin-top:4px}
+.about-card{background:linear-gradient(135deg,rgba(0,163,224,.06),rgba(0,163,224,.01));border-radius:24px;border:1px solid rgba(0,163,224,.1);padding:48px 40px}
+.about-card h3{font-family:var(--display);font-size:22px;font-weight:700;color:var(--accent);margin-bottom:32px}
+.acard-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.acard-item:last-child{border-bottom:none}
+.acard-num{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent);opacity:.5;min-width:28px}
+.acard-title{font-size:14px;font-weight:600}
+.acard-desc{font-size:12px;color:rgba(255,255,255,.3);margin-top:4px}
+
+/* CONTACT */
+.contact{padding:120px clamp(16px,4vw,48px);background:var(--primary-dark)}
+.contact-inner{max-width:1400px;margin:0 auto}
+.contact-header{text-align:center;margin-bottom:64px}
+.contact h2{font-family:var(--display);font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-1px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto}
+.contact-card{background:rgba(0,163,224,.03);border:1px solid rgba(0,163,224,.08);border-radius:20px;padding:40px 28px;text-align:center;transition:all .4s}
+.contact-card:hover{border-color:rgba(0,163,224,.25);background:rgba(0,163,224,.06)}
+.cc-icon{color:var(--accent);font-size:20px;margin-bottom:16px}
+.cc-label{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:2.5px;color:rgba(255,255,255,.25);margin-bottom:12px}
+.cc-value{font-size:15px;font-weight:600}
+.cc-value a:hover{color:var(--accent)}
+.cc-sub{font-size:11px;color:rgba(255,255,255,.2);margin-top:8px}
+.contact-source{text-align:center;margin-top:48px;font-size:12px;color:rgba(255,255,255,.2)}
+.contact-source a{color:var(--accent);opacity:.7}
+
+/* FOOTER */
+.footer{border-top:1px solid rgba(0,163,224,.06);padding:40px clamp(16px,4vw,48px);background:var(--primary-deeper)}
+.footer-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{display:flex;align-items:center;gap:12px}
+.footer-logo img{height:28px}
+.footer-text{font-family:var(--display);font-size:13px;font-weight:600;color:rgba(255,255,255,.4)}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.15)}
+.footer-parent{font-size:11px;color:rgba(255,255,255,.25);margin-top:12px;text-align:center;width:100%}
+.footer-parent a{color:var(--accent);opacity:.6}
+
+@media(max-width:900px){
+  .hero-content,.about-grid{grid-template-columns:1fr!important}
+  .hero-images{display:none!important}
+  .stats-grid{grid-template-columns:1fr 1fr!important}
+  .series-tabs{flex-direction:column}
+  .contact-grid{grid-template-columns:1fr!important}
+  .nav-links{display:none!important}
+  .about-features{grid-template-columns:1fr!important}
+  .gallery-grid{grid-template-columns:1fr 1fr!important}
+  .product-grid{grid-template-columns:1fr!important}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+<div class="nav-inner">
+  <a href="#" class="nav-logo">
+    <img src="https://www.monhorus.mn/wp-content/themes/monhorus-theme-v2/assets/images/inter%20mongol%20tsagaan.png" alt="Монхорус"/>
+    <div class="nav-logo-text">
+      <div class="nav-logo-name">МОНХОРУС</div>
+      <div class="nav-logo-sub">ЭЛЕКТРИК</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#hero" class="nav-link">Нүүр</a>
+    <a href="#products" class="nav-link">Каталог</a>
+    <a href="#gallery" class="nav-link">Бүтээгдэхүүн</a>
+    <a href="#about" class="nav-link">Бидний тухай</a>
+    <a href="#contact" class="nav-link">Холбоо барих</a>
+  </div>
+  <a href="#contact" class="nav-cta">Үнийн санал авах</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+<div class="hero-bg">
+  <div class="hero-bg-grad1"></div>
+  <div class="hero-bg-grad2"></div>
+  <div class="hero-bg-grid"></div>
+</div>
+<div class="hero-content">
+  <div>
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      <span class="hero-badge-text">GOG ELECTRIC АЛБАН ЁСНЫ ДИСТРИБЬЮТОР</span>
+    </div>
+    <h1>Дэлхийн чанартай<br/><span class="hl">унтраалга &amp; залгуур</span></h1>
+    <p class="hero-desc">GENO GROUP үйлдвэрийн CE, CB, ISO олон улсын гэрчилгээтэй цахилгааны тоноглолыг Монголын зах зээлд нийлүүлж байна. Монхорус Интернэшнл группийн салбар компани.</p>
+    <div class="hero-actions">
+      <a href="#products" class="hero-btn hero-btn-primary">Каталог үзэх →</a>
+      <a href="https://monhorus.mn" target="_blank" class="hero-btn hero-btn-secondary">monhorus.mn ↗</a>
+    </div>
+  </div>
+  <div class="hero-images">
+    <div class="hero-img-card" style="animation:drift 6s ease-in-out infinite">
+      <img src="https://gog-elec.com/wp-content/uploads/2026/04/r30407m-ultra-thin-skin-feel-pc-wall-switched-socket-1-gang-mf-scaled.webp" alt="Switch"/>
+      <div class="hero-img-label">R30 ЦУВРАЛ · MF SOCKET</div>
+    </div>
+    <div class="hero-img-card" style="animation:drift 7s ease-in-out 1s infinite">
+      <img src="https://gog-elec.com/wp-content/uploads/2026/04/r11305-r11306-ultra-thin-skin-feel-pc-wall-switch-3-gang-black.webp" alt="Switch"/>
+      <div class="hero-img-label">R11 ЦУВРАЛ · 3 GANG</div>
+    </div>
+    <div class="hero-img-card" style="animation:drift 8s ease-in-out .5s infinite">
+      <img src="https://gog-elec.com/wp-content/uploads/2026/04/2.-smart-light-switch-scaled.webp" alt="Smart Switch"/>
+      <div class="hero-img-label">SMART SWITCH · B-202</div>
+    </div>
+    <div class="hero-img-card" style="animation:drift 6.5s ease-in-out 1.5s infinite">
+      <img src="https://gog-elec.com/wp-content/uploads/2026/04/c11-pop-up-type-floor-socket-scaled.webp" alt="Floor Socket"/>
+      <div class="hero-img-label">FLOOR SOCKET · C11</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+<div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+<div class="stats-grid" id="statsGrid"></div>
+</section>
+
+<!-- PRODUCT GALLERY -->
+<section class="gallery" id="gallery">
+<div class="gallery-inner">
+  <div class="section-label">БҮТЭЭГДЭХҮҮНИЙ ЗУРГУУД</div>
+  <h2>Онцлох бүтээгдэхүүнүүд</h2>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</div>
+</section>
+
+<!-- CATALOG -->
+<section class="products" id="products">
+<div class="products-inner">
+  <div class="section-label">БҮТЭЭГДЭХҮҮНИЙ КАТАЛОГ</div>
+  <h2>Бүх цуврал бүтээгдэхүүнүүд</h2>
+  <div class="series-tabs" id="seriesTabs"></div>
+  <div class="products-header">
+    <div><h3 id="seriesTitle"></h3><p id="seriesSub"></p></div>
+    <div class="search-box"><span class="search-icon">⌕</span><input type="text" id="searchInput" placeholder="Хайх..."/></div>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+<div class="about-pattern"></div>
+<div class="about-inner">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">БИДНИЙ ТУХАЙ</div>
+      <h2>Монголын цахилгааны<br/>тоноглолын <span class="hl">найдвартай түнш</span></h2>
+      <p class="about-desc">Монхорус Электрик нь Монхорус Интернэшнл группийн салбар компани бөгөөд GENO GROUP (GOG Electric) үйлдвэрийн бүтээгдэхүүнийг Монгол улсад албан ёсоор борлуулж байна. 25 жилийн туршлагатай инженерингийн компанийн найдвартай баталгаа.</p>
+      <div class="about-features">
+        <div class="about-feat"><span class="about-feat-icon">◆</span><div class="about-feat-title">CE / CB гэрчилгээ</div><div class="about-feat-desc">Олон улсын аюулгүй ажиллагааны стандарт</div></div>
+        <div class="about-feat"><span class="about-feat-icon">◆</span><div class="about-feat-title">120,000 м² үйлдвэр</div><div class="about-feat-desc">100+ үйлдвэрлэлийн шугам</div></div>
+        <div class="about-feat"><span class="about-feat-icon">◆</span><div class="about-feat-title">25 жилийн туршлага</div><div class="about-feat-desc">Монхорус Интернэшнл групп</div></div>
+        <div class="about-feat"><span class="about-feat-icon">◆</span><div class="about-feat-title">Техникийн дэмжлэг</div><div class="about-feat-desc">Суурилуулалт, зөвлөгөө үйлчилгээ</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="about-card">
+        <h3>Яагаад Монхорус?</h3>
+        <div class="acard-item"><span class="acard-num">01</span><div><div class="acard-title">Шууд үйлдвэрийн үнэ</div><div class="acard-desc">Зуучлагчгүй, шууд GENO GROUP үйлдвэрээс</div></div></div>
+        <div class="acard-item"><span class="acard-num">02</span><div><div class="acard-title">Өргөн сонголт</div><div class="acard-desc">4 цуврал, 51+ төрлийн бүтээгдэхүүн</div></div></div>
+        <div class="acard-item"><span class="acard-num">03</span><div><div class="acard-title">Хурдан нийлүүлэлт</div><div class="acard-desc">Тогтмол нөөцтэй, шуурхай хүргэлт</div></div></div>
+        <div class="acard-item"><span class="acard-num">04</span><div><div class="acard-title">ISO стандарт</div><div class="acard-desc">ISO 9001, 14001, 45001 гэрчилгээтэй</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="contact-inner">
+  <div class="contact-header">
+    <div class="section-label">ХОЛБОО БАРИХ</div>
+    <h2>Бидэнтэй холбогдоорой</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card"><div class="cc-icon">✦</div><div class="cc-label">УТАС</div><div class="cc-value"><a href="tel:+97675778498">+976 7577-8498</a></div><div class="cc-sub">Даваа — Баасан · 09:00–18:00</div></div>
+    <div class="contact-card"><div class="cc-icon">✦</div><div class="cc-label">И-МЭЙЛ</div><div class="cc-value"><a href="mailto:info@monhorus.mn">info@monhorus.mn</a></div><div class="cc-sub">24 цагийн дотор хариулна</div></div>
+    <div class="contact-card"><div class="cc-icon">✦</div><div class="cc-label">ХАЯГ</div><div class="cc-value">Хан-Уул, 3-р хороо</div><div class="cc-sub">Хос даль центр, 9 давхар</div></div>
+  </div>
+  <div class="contact-source">Нийлүүлэгч · Zhejiang GENO Electrical Co., LTD · <a href="https://gog-elec.com" target="_blank">gog-elec.com ↗</a></div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="footer-inner">
+  <div class="footer-logo">
+    <img src="https://www.monhorus.mn/wp-content/themes/monhorus-theme-v2/assets/images/inter%20mongol%20tsagaan.png" alt="Logo"/>
+    <span class="footer-text">МОНХОРУС ЭЛЕКТРИК</span>
+  </div>
+  <span class="footer-copy">© 2025 Монхорус Электрик ХХК · Бүх эрх хуулиар хамгаалагдсан</span>
+  <div class="footer-parent">Толгой компани: <a href="https://monhorus.mn" target="_blank">Монхорус Интернэшнл ↗</a></div>
+</div>
+</footer>
+
+<script>
+// DATA
+const SERIES=[
+{id:"R10",name:"R10",full:"R10 Цуврал",tag:"Ultra-Thin · Skin Feel PC",products:[
+{code:"R10301",mn:"1 даралт унтраалга",en:"1 Gang 1 Way Switch"},
+{code:"R10302",mn:"Сэлгэн унтраалга",en:"1 Gang 2 Way Switch"},
+{code:"R10303",mn:"2 даралттай унтраалга",en:"2 Gang 1 Way Switch"},
+{code:"R10305",mn:"3 даралттай унтраалга",en:"3 Gang 1 Way Switch"},
+{code:"R10307",mn:"4 даралттай унтраалга",en:"4 Gang 1 Way Switch"},
+{code:"R10405M",mn:"MF залгуур (унтраалгатай)",en:"1 Gang Switched MF Socket"},
+{code:"R10475",mn:"5 pin MF залгуур",en:"5 Pin Switched MF Socket"},
+{code:"R10585C",mn:"MF залгуур + USB-C",en:"MF Socket + USB + Type C"},
+{code:"R10495C",mn:"5 pin MF + USB-C",en:"5 Pin MF + USB + Type C"},
+{code:"R10468",mn:"Герман залгуур",en:"German Standard Socket"},
+{code:"R10555",mn:"Сэнсний тохируулагч 1000W",en:"Fan Regulator 1000W"},
+{code:"R10442",mn:"Дата залгуур",en:"Data Socket (RJ45)"},
+{code:"R10443",mn:"Хос дата залгуур",en:"Double Data Socket"}]},
+{id:"K3K5",name:"K3/K5",full:"K3 · K5 Цуврал",tag:"Classic · Versatile",products:[
+{code:"K301",mn:"1 даралт унтраалга",en:"1 Gang 1 Way Switch"},
+{code:"K303",mn:"2 даралттай унтраалга",en:"2 Gang 1 Way Switch"},
+{code:"K305",mn:"3 даралттай унтраалга",en:"3 Gang 1 Way Switch"},
+{code:"K307",mn:"4 даралттай унтраалга",en:"4 Gang 1 Way Switch"},
+{code:"K405M",mn:"MF залгуур (унтраалгатай)",en:"1 Gang Switched MF Socket"},
+{code:"K475",mn:"5 pin MF залгуур",en:"5 Pin Switched MF Socket"},
+{code:"K585C",mn:"MF залгуур + USB-C",en:"MF Socket + USB + Type C"},
+{code:"K495C",mn:"5 pin MF + USB-C",en:"5 Pin MF + USB + Type C"},
+{code:"K468",mn:"Герман залгуур",en:"German Standard Socket"},
+{code:"K555",mn:"Сэнсний тохируулагч 1000W",en:"Fan Regulator 1000W"},
+{code:"K442",mn:"Дата залгуур",en:"Data Socket (RJ45)"},
+{code:"K452",mn:"Утасны залгуур",en:"Telephone Socket (RJ11)"},
+{code:"K443",mn:"Хос дата залгуур",en:"Double Data Socket"}]},
+{id:"CN81",name:"CN81",full:"CN81 Цуврал",tag:"Premium · European",products:[
+{code:"CN81301",mn:"1 даралт унтраалга",en:"1 Gang 1 Way Switch"},
+{code:"CN81303",mn:"2 даралттай унтраалга",en:"2 Gang 1 Way Switch"},
+{code:"CN81305",mn:"3 даралттай унтраалга",en:"3 Gang 1 Way Switch"},
+{code:"CN81307",mn:"4 даралттай унтраалга",en:"4 Gang 1 Way Switch"},
+{code:"CN81405M",mn:"MF залгуур (унтраалгатай)",en:"1 Gang Switched MF Socket"},
+{code:"CN81587C",mn:"MF залгуур + USB-C",en:"MF Socket + USB + Type C"},
+{code:"CN81477",mn:"5 pin MF залгуур (гэрэлтэй)",en:"5 Pin MF Socket · Neon"},
+{code:"CN81497C",mn:"5 pin MF + USB-C",en:"5 Pin MF + USB + Type C"},
+{code:"CN81468",mn:"Европ залгуур",en:"European Standard Socket"},
+{code:"CN81452",mn:"Утасны залгуур",en:"Telephone Socket (RJ11)"},
+{code:"CN81442",mn:"Дата залгуур",en:"Data Socket (RJ45)"},
+{code:"CN81443",mn:"Хос дата залгуур",en:"Double Data Socket"},
+{code:"CN81355",mn:"Гэрлийн бүдгэрүүлэгч 500W",en:"500W Light Dimmer"}]},
+{id:"C10",name:"C10",full:"C10 Цуврал",tag:"Modern · Compact",products:[
+{code:"C10301",mn:"1 даралт унтраалга",en:"1 Gang 1 Way Switch"},
+{code:"C10303",mn:"2 даралттай унтраалга",en:"2 Gang 1 Way Switch"},
+{code:"C10305",mn:"3 даралттай унтраалга",en:"3 Gang 1 Way Switch"},
+{code:"C10307",mn:"4 даралттай унтраалга",en:"4 Gang 1 Way Switch"},
+{code:"C10405M",mn:"MF залгуур (унтраалгатай)",en:"1 Gang Switched MF Socket"},
+{code:"C10587C",mn:"MF залгуур + USB-C",en:"MF Socket + USB + Type C"},
+{code:"C10477",mn:"5 pin MF залгуур (гэрэлтэй)",en:"5 Pin MF Socket · Neon"},
+{code:"C10497C",mn:"5 pin MF + USB-C",en:"5 Pin MF + USB + Type C"},
+{code:"C10479",mn:"10 pin залгуур (гэрэлтэй)",en:"10 Pin Switched Socket · Neon"},
+{code:"C10452",mn:"Дата залгуур",en:"Data Socket (RJ45)"},
+{code:"C10442",mn:"Утасны залгуур",en:"Telephone Socket (RJ11)"},
+{code:"C10443",mn:"Хос дата залгуур",en:"Double Data Socket"}]}
+];
+
+const GALLERY_ITEMS=[
+  {img:"https://gog-elec.com/wp-content/uploads/2026/04/r30407m-ultra-thin-skin-feel-pc-wall-switched-socket-1-gang-mf-scaled.webp",name:"MF Switched Socket",code:"R30407M"},
+  {img:"https://gog-elec.com/wp-content/uploads/2026/04/r30407-ultra-thin-skin-feel-pc-wall-switched-socket-13a-1-gang-scaled.webp",name:"13A Switched Socket",code:"R30407"},
+  {img:"https://gog-elec.com/wp-content/uploads/2026/04/r30305-r30306-ultra-thin-skin-feel-pc-wall-switch-3-gang-scaled.webp",name:"3 Gang Wall Switch",code:"R30305"},
+  {img:"https://gog-elec.com/wp-content/uploads/2026/04/r30301-r30302-r30313-ultra-thin-skin-feel-pc-wall-switch-1-gang-scaled.webp",name:"1 Gang Wall Switch",code:"R30301"},
+  {img:"https://gog-elec.com/wp-content/uploads/2026/04/ultra-thin-full-board-switch-t-b-pc-acrylic-glass-scaled.webp",name:"Full Board Switch",code:"T-B-001"},
+  {img:"https://gog-elec.com/wp-content/uploads/2026/04/ultra-thin-full-board-socket-t-b-010-046-047-052-053-pc-acrylic-glass-scaled.webp",name:"Full Board Socket",code:"T-B-010"},
+  {img:"https://gog-elec.com/wp-content/uploads/2026/04/2.-smart-light-switch-scaled.webp",name:"Smart Light Switch",code:"B-202"},
+  {img:"https://gog-elec.com/wp-content/uploads/2026/04/c-02-c-202-smart-switch-socket-glass-metal-scaled.webp",name:"Smart Glass Switch",code:"C-202"},
+  {img:"https://gog-elec.com/wp-content/uploads/2026/04/uns-5k3u-extension-socket-4-way-multi-socket-usbc-scaled.webp",name:"Extension Socket",code:"UNS-5K3U"},
+  {img:"https://gog-elec.com/wp-content/uploads/2026/04/c11-pop-up-type-floor-socket-scaled.webp",name:"Pop-Up Floor Socket",code:"C11"},
+  {img:"https://gog-elec.com/wp-content/uploads/2026/04/k10-open-type-floor-socket-stainless-steel-scaled.webp",name:"Open Floor Socket",code:"K10"},
+  {img:"https://gog-elec.com/wp-content/uploads/2026/04/r11305-r11306-ultra-thin-skin-feel-pc-wall-switch-3-gang-black.webp",name:"3 Gang Switch Black",code:"R11305"}
+];
+
+let activeSeries="R10",searchTerm="";
+
+// NAV
+window.addEventListener("scroll",()=>{document.getElementById("mainNav").classList.toggle("scrolled",window.scrollY>60)},{passive:true});
+
+// MARQUEE
+(function(){
+  const items=["CE Certified","CB Approved","ISO 9001","ISO 14001","ISO 45001","120,000 m² Factory","40+ Countries","100+ Production Lines","Since 2010","Монхорус Групп"];
+  let h="";
+  for(let r=0;r<3;r++){h+='<div class="marquee-group">';items.forEach(t=>{h+=`<span class="marquee-item"><span class="marquee-dot"></span>${t}</span>`});h+="</div>"}
+  document.getElementById("marqueeTrack").innerHTML=h;
+})();
+
+// STATS
+(function(){
+  const stats=[{n:4,s:"",l:"Бүтээгдэхүүний цуврал",sub:"R10 · K3/K5 · CN81 · C10"},{n:51,s:"+",l:"Нийт бүтээгдэхүүн",sub:"Унтраалга & Залгуур"},{n:40,s:"+",l:"Экспортын улс",sub:"Дэлхий даяар"},{n:25,s:" жил",l:"Туршлага",sub:"Монхорус Групп"}];
+  const g=document.getElementById("statsGrid");
+  stats.forEach(s=>{const d=document.createElement("div");d.className="stat-card";d.innerHTML=`<div class="stat-num" data-t="${s.n}" data-s="${s.s}"><span class="n">0</span>${s.s}</div><div class="stat-label">${s.l}</div><div class="stat-sub">${s.sub}</div>`;g.appendChild(d)});
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll(".stat-num").forEach(el=>{const t=+el.dataset.t,s=el.dataset.s;let c=0;const step=t/(1500/16);const timer=setInterval(()=>{c+=step;if(c>=t){el.innerHTML=`<span class="n">${t}</span>${s}`;clearInterval(timer)}else el.innerHTML=`<span class="n">${Math.floor(c)}</span>${s}`},16)});obs.unobserve(e.target)})},{threshold:.2});
+  obs.observe(g);
+})();
+
+// GALLERY
+(function(){
+  const g=document.getElementById("galleryGrid");
+  GALLERY_ITEMS.forEach(item=>{
+    g.innerHTML+=`<div class="gallery-item"><img src="${item.img}" alt="${item.name}" loading="lazy"/><div class="gallery-label"><div class="gallery-label-name">${item.name}</div><div class="gallery-label-code">${item.code}</div></div></div>`;
+  });
+})();
+
+// CATALOG
+function getBadge(en){const l=en.toLowerCase();if(l.includes("dimmer")||l.includes("regulator"))return"DIMMER";if(l.includes("usb"))return"USB-C";if(l.includes("socket"))return"SOCKET";return"SWITCH"}
+
+function renderTabs(){
+  const c=document.getElementById("seriesTabs");c.innerHTML="";
+  SERIES.forEach(s=>{const a=s.id===activeSeries;
+    c.innerHTML+=`<div class="series-tab${a?" active":""}" onclick="activeSeries='${s.id}';searchTerm='';document.getElementById('searchInput').value='';render()">
+      <div class="stab-line"></div>
+      <div class="stab-name">${s.name}</div>
+      <div class="stab-tag">${s.tag}</div>
+      <div class="stab-count">${s.products.length} бүтээгдэхүүн</div>
+    </div>`;
+  });
+}
+
+function renderProducts(){
+  const s=SERIES.find(x=>x.id===activeSeries),g=document.getElementById("productGrid"),t=searchTerm.toLowerCase();
+  const f=t?s.products.filter(p=>p.code.toLowerCase().includes(t)||p.mn.toLowerCase().includes(t)||p.en.toLowerCase().includes(t)):s.products;
+  document.getElementById("seriesTitle").textContent=s.full;
+  document.getElementById("seriesSub").textContent=`${s.tag} · ${s.products.length} бүтээгдэхүүн · Бүх өнгө`;
+  if(!f.length){g.innerHTML='<div class="empty-state">Хайлтад тохирох бүтээгдэхүүн олдсонгүй</div>';return}
+  g.innerHTML=f.map(p=>`<div class="product-card" style="position:relative">
+    <div class="pc-line"></div>
+    <div><div class="pc-code">${p.code}</div><div class="pc-name">${p.mn}</div><div class="pc-en">${p.en}</div><div class="pc-badge">${getBadge(p.en)}</div></div>
+  </div>`).join("");
+}
+
+function render(){renderTabs();renderProducts()}
+document.getElementById("searchInput").addEventListener("input",e=>{searchTerm=e.target.value;renderProducts()});
+render();
+</script>
+</body>
+</html>
